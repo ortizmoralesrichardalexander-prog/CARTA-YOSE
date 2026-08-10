@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Para Yosee ❤️</title>
+
+
+    <style>
+
+        /* =====================================================
+           CONFIGURACIÓN GENERAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        body {
+
+            overflow: hidden;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(255, 70, 140, 0.25),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(180, 60, 255, 0.25),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #120016,
+                    #38001f,
+                    #180020
+                );
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           FONDO
+        ===================================================== */
+
+        .fondo {
+
+            position: fixed;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            z-index: 0;
+
+        }
+
+
+        .luz {
+
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    70,
+                    140,
+                    0.18
+                );
+
+            filter: blur(70px);
+
+            animation:
+                moverLuz
+                10s
+                infinite alternate
+                ease-in-out;
+
+        }
+
+
+        .luz:nth-child(1) {
+
+            top: -100px;
+            left: -100px;
+
+        }
+
+
+        .luz:nth-child(2) {
+
+            right: -100px;
+            bottom: -100px;
+
+            animation-delay: 3s;
+
+        }
+
+
+        @keyframes moverLuz {
+
+            0% {
+
+                transform:
+                    translate(0, 0)
+                    scale(1);
+
+            }
+
+            100% {
+
+                transform:
+                    translate(150px, -100px)
+                    scale(1.4);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           ESTRELLAS
+        ===================================================== */
+
+        .estrella {
+
+            position: fixed;
+
+            width: 3px;
+            height: 3px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            animation:
+                brillar
+                2s
+                infinite alternate;
+
+            z-index: 1;
+
+        }
+
+
+        @keyframes brillar {
+
+            0% {
+
+                opacity: 0.2;
+
+                transform:
+                    scale(0.5);
+
+            }
+
+            100% {
+
+                opacity: 1;
+
+                transform:
+                    scale(1.8);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CORAZONES FLOTANDO
+        ===================================================== */
+
+        .corazon {
+
+            position: fixed;
+
+            bottom: -60px;
+
+            pointer-events: none;
+
+            z-index: 2;
+
+            animation:
+                subirCorazon
+                linear
+                forwards;
+
+        }
+
+
+        @keyframes subirCorazon {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(.8);
+
+                opacity: 0;
+
+            }
+
+            10% {
+
+                opacity: 1;
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-50vh)
+                    rotate(180deg)
+                    scale(1.1);
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-115vh)
+                    rotate(360deg)
+                    scale(1.5);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CONTENEDOR
+        ===================================================== */
+
+        .contenedor {
+
+            position: relative;
+
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 10;
+
+        }
+
+
+        /* =====================================================
+           TÍTULO
+        ===================================================== */
+
+        .titulo {
+
+            position: absolute;
+
+            top: 7%;
+
+            width: 100%;
+
+            text-align: center;
+
+            padding: 0 20px;
+
+            font-size: 40px;
+
+            letter-spacing: 2px;
+
+            text-shadow:
+                0 0 10px
+                rgba(255, 100, 170, .9),
+
+                0 0 30px
+                rgba(255, 100, 170, .6);
+
+            animation:
+                aparecerTitulo
+                2s
+                ease;
+
+        }
+
+
+        .titulo span {
+
+            color: #ff8fbc;
+
+        }
+
+
+        @keyframes aparecerTitulo {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-40px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SOBRE
+        ===================================================== */
+
+        .sobre {
+
+            position: relative;
+
+            width: 380px;
+            height: 260px;
+
+            cursor: pointer;
+
+            perspective: 1200px;
+
+            transition:
+                transform .5s ease;
+
+        }
+
+
+        .sobre:hover {
+
+            transform:
+                scale(1.03);
+
+        }
+
+
+        /* =====================================================
+           BASE DEL SOBRE
+        ===================================================== */
+
+        .base {
+
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            top: 0;
+            left: 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff6397,
+                    #d92865
+                );
+
+            border-radius: 12px;
+
+            box-shadow:
+
+                0 25px 70px
+                rgba(0, 0, 0, .55),
+
+                0 0 40px
+                rgba(255, 80, 150, .4);
+
+            z-index: 3;
+
+        }
+
+
+        /* =====================================================
+           TRIÁNGULO DEL SOBRE
+        ===================================================== */
+
+        .base::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                190px solid transparent;
+
+            border-right:
+                190px solid transparent;
+
+            border-bottom:
+                145px solid #c92059;
+
+            z-index: 4;
+
+        }
+
+
+        /* =====================================================
+           SOLAPA
+        ===================================================== */
+
+        .solapa {
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                190px solid transparent;
+
+            border-right:
+                190px solid transparent;
+
+            border-top:
+                150px solid #ff8ab1;
+
+            transform-origin: top;
+
+            transition:
+                transform
+                1s
+                cubic-bezier(
+                    .2,
+                    .8,
+                    .2,
+                    1
+                );
+
+            z-index: 6;
+
+        }
+
+
+        /* =====================================================
+           CARTA
+        ===================================================== */
+
+        .carta {
+
+            position: absolute;
+
+            width: 340px;
+
+            height: 500px;
+
+            left: 20px;
+
+            bottom: 10px;
+
+            padding:
+                30px 27px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffafd,
+                    #fff1f6
+                );
+
+            color: #421c2e;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 15px 50px
+                rgba(0, 0, 0, .5);
+
+            overflow-y: auto;
+
+            transform:
+                translateY(0);
+
+            opacity: 0;
+
+            transition:
+
+                transform
+                1.3s
+                cubic-bezier(
+                    .2,
+                    .8,
+                    .2,
+                    1
+                ),
+
+                opacity .8s;
+
+            z-index: 2;
+
+        }
+
+
+        /* Scroll */
+
+        .carta::-webkit-scrollbar {
+
+            width: 5px;
+
+        }
+
+
+        .carta::-webkit-scrollbar-thumb {
+
+            background:
+                #e9578d;
+
+            border-radius:
+                20px;
+
+        }
+
+
+        /* =====================================================
+           CARTA ABIERTA
+        ===================================================== */
+
+        .sobre.abierto
+        .solapa {
+
+            transform:
+                rotateX(180deg);
+
+            z-index: 1;
+
+        }
+
+
+        .sobre.abierto
+        .carta {
+
+            transform:
+                translateY(-250px);
+
+            opacity: 1;
+
+            z-index: 10;
+
+        }
+
+
+        .sobre.abierto {
+
+            cursor: default;
+
+        }
+
+
+        /* =====================================================
+           CORAZÓN DEL SOBRE
+        ===================================================== */
+
+        .corazon-centro {
+
+            position: absolute;
+
+            top: 55%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            font-size: 62px;
+
+            z-index: 7;
+
+            animation:
+                latido
+                1.2s
+                infinite;
+
+            transition:
+                opacity .5s;
+
+        }
+
+
+        .sobre.abierto
+        .corazon-centro {
+
+            opacity: 0;
+
+        }
+
+
+        @keyframes latido {
+
+            0%,
+            100% {
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1.3);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           TÍTULO DE LA CARTA
+        ===================================================== */
+
+        .carta h2 {
+
+            text-align: center;
+
+            color:
+                #e52e70;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 29px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* =====================================================
+           LÍNEA
+        ===================================================== */
+
+        .linea {
+
+            width: 90px;
+
+            height: 3px;
+
+            margin:
+                0 auto 20px;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff5d94,
+                    #d92765
+                );
+
+        }
+
+
+        /* =====================================================
+           FOTO DE YOSEE
+        ===================================================== */
+
+        .foto-container {
+
+            width: 145px;
+            height: 145px;
+
+            margin:
+                0 auto 20px;
+
+            padding: 5px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4f8b,
+                    #ffb0cb,
+                    #d42d68
+                );
+
+            box-shadow:
+
+                0 0 15px
+                rgba(255, 70, 140, .6),
+
+                0 0 35px
+                rgba(255, 70, 140, .3);
+
+            animation:
+                fotoLatido
+                2s
+                infinite
+                ease-in-out;
+
+        }
+
+
+        .foto-container img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            border-radius: 50%;
+
+            border:
+                4px solid white;
+
+        }
+
+
+        @keyframes fotoLatido {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.06);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MENSAJE
+        ===================================================== */
+
+        .mensaje {
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .mensaje p {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .saludo {
+
+            color:
+                #d72c67;
+
+            font-size:
+                20px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        /* =====================================================
+           FRASE
+        ===================================================== */
+
+        .frase {
+
+            text-align: center;
+
+            color:
+                #dc2d6b;
+
+            font-family:
+                Georgia,
+                serif;
+
+            font-style:
+                italic;
+
+            font-size:
+                19px;
+
+            line-height:
+                1.5;
+
+            margin:
+                22px 0;
+
+        }
+
+
+        /* =====================================================
+           FIRMA
+        ===================================================== */
+
+        .firma {
+
+            margin-top:
+                25px;
+
+            text-align:
+                right;
+
+            color:
+                #d52c68;
+
+            font-family:
+                cursive;
+
+            font-size:
+                22px;
+
+        }
+
+
+        /* =====================================================
+           CORAZÓN FINAL
+        ===================================================== */
+
+        .corazon-final {
+
+            text-align:
+                center;
+
+            font-size:
+                42px;
+
+            margin-top:
+                15px;
+
+            animation:
+                latidoFinal
+                1s
+                infinite;
+
+        }
+
+
+        @keyframes latidoFinal {
+
+            0%,
+            100% {
+
+                transform:
+                    scale(1);
+
+            }
+
+            50% {
+
+                transform:
+                    scale(1.3);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           BOTÓN CERRAR
+        ===================================================== */
+
+        .cerrar {
+
+            display:
+                block;
+
+            margin:
+                25px auto 5px;
+
+            padding:
+                10px 22px;
+
+            border:
+                none;
+
+            border-radius:
+                30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef477f,
+                    #c9225d
+                );
+
+            color:
+                white;
+
+            font-size:
+                14px;
+
+            cursor:
+                pointer;
+
+            transition:
+                .3s;
+
+        }
+
+
+        .cerrar:hover {
+
+            transform:
+                scale(1.08);
+
+            box-shadow:
+                0 5px 20px
+                rgba(220, 40, 100, .5);
+
+        }
+
+
+        /* =====================================================
+           TEXTO DE ABAJO
+        ===================================================== */
+
+        .instruccion {
+
+            position:
+                absolute;
+
+            bottom:
+                6%;
+
+            width:
+                100%;
+
+            text-align:
+                center;
+
+            font-size:
+                15px;
+
+            opacity:
+                .75;
+
+            animation:
+                parpadear
+                2s
+                infinite;
+
+        }
+
+
+        @keyframes parpadear {
+
+            0%,
+            100% {
+
+                opacity:
+                    .35;
+
+            }
+
+            50% {
+
+                opacity:
+                    1;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FLASH AL ABRIR
+        ===================================================== */
+
+        .flash {
+
+            position:
+                fixed;
+
+            inset:
+                0;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(
+                        255,
+                        255,
+                        255,
+                        .8
+                    ),
+                    transparent 60%
+                );
+
+            pointer-events:
+                none;
+
+            opacity:
+                0;
+
+            z-index:
+                100;
+
+        }
+
+
+        .flash.activar {
+
+            animation:
+                flashAnim
+                1s
+                ease;
+
+        }
+
+
+        @keyframes flashAnim {
+
+            0% {
+
+                opacity:
+                    0;
+
+            }
+
+            30% {
+
+                opacity:
+                    .7;
+
+            }
+
+            100% {
+
+                opacity:
+                    0;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CELULAR
+        ===================================================== */
+
+        @media(max-width:600px) {
+
+
+            .titulo {
+
+                top:
+                    5%;
+
+                font-size:
+                    27px;
+
+                letter-spacing:
+                    1px;
+
+            }
+
+
+            .sobre {
+
+                width:
+                    300px;
+
+                height:
+                    210px;
+
+            }
+
+
+            .base::before {
+
+                border-left-width:
+                    150px;
+
+                border-right-width:
+                    150px;
+
+                border-bottom-width:
+                    115px;
+
+            }
+
+
+            .solapa {
+
+                border-left-width:
+                    150px;
+
+                border-right-width:
+                    150px;
+
+                border-top-width:
+                    120px;
+
+            }
+
+
+            .carta {
+
+                width:
+                    270px;
+
+                height:
+                    430px;
+
+                left:
+                    15px;
+
+                padding:
+                    25px 20px;
+
+            }
+
+
+            .sobre.abierto
+            .carta {
+
+                transform:
+                    translateY(-205px);
+
+            }
+
+
+            .foto-container {
+
+                width:
+                    115px;
+
+                height:
+                    115px;
+
+            }
+
+
+            .carta h2 {
+
+                font-size:
+                    25px;
+
+            }
+
+
+            .mensaje {
+
+                font-size:
+                    15px;
+
+                line-height:
+                    1.6;
+
+            }
+
+
+            .frase {
+
+                font-size:
+                    18px;
+
+            }
+
+
+            .instruccion {
+
+                bottom:
+                    3%;
+
+                padding:
+                    0 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         FONDO
+    ===================================================== -->
+
+    <div class="fondo">
+
+        <div class="luz"></div>
+
+        <div class="luz"></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         ESTRELLAS
+    ===================================================== -->
+
+    <div
+        class="estrella"
+        style="top:10%;left:15%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:18%;left:80%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:35%;left:8%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:45%;left:92%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:70%;left:15%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:80%;left:85%;">
+    </div>
+
+    <div
+        class="estrella"
+        style="top:60%;left:5%;">
+    </div>
+
+
+    <!-- =====================================================
+         CONTENEDOR PRINCIPAL
+    ===================================================== -->
+
+    <main class="contenedor">
+
+
+        <!-- TÍTULO -->
+
+        <h1 class="titulo">
+
+            Una sorpresa para
+            <span>Yosee</span> ❤️
+
+        </h1>
+
+
+        <!-- =================================================
+             SOBRE
+        ================================================== -->
+
+        <div
+            class="sobre"
+            id="sobre"
+        >
+
+
+            <!-- =================================================
+                 CARTA
+            ================================================== -->
+
+            <div class="carta">
+
+
+                <h2>
+
+                    Para Yosee ❤️
+
+                </h2>
+
+
+                <div class="linea"></div>
+
+
+                <!-- =================================================
+                     FOTO
+                ================================================== -->
+
+                <div class="foto-container">
+
+                    <img
+                        src="yosee.jpg"
+                        alt="Foto de Yosee"
+                    >
+
+                </div>
+
+
+                <!-- =================================================
+                     MENSAJE
+                ================================================== -->
+
+                <div class="mensaje">
+
+
+                    <div class="saludo">
+
+                        Mi amor,
+
+                    </div>
+
+
+                    <p>
+
+                        Quería hacer algo especial para ti,
+                        algo diferente a un simple mensaje.
+
+                    </p>
+
+
+                    <p>
+
+                        Tal vez esta carta esté hecha con
+                        código, pero detrás de cada línea
+                        existe algo mucho más importante:
+                        mis sentimientos por ti.
+
+                    </p>
+
+
+                    <p>
+
+                        Desde que llegaste a mi vida,
+                        te convertiste en una persona
+                        muy especial para mí.
+
+                    </p>
+
+
+                    <p>
+
+                        Me encanta compartir momentos
+                        contigo, conversar contigo,
+                        reír contigo y disfrutar incluso
+                        de esas pequeñas cosas que para
+                        mí significan muchísimo.
+
+                    </p>
+
+
+                    <!-- FRASE -->
+
+                    <div class="frase">
+
+                        "De todas las personas que existen,
+                        mi corazón siempre encuentra
+                        el camino hacia ti." ❤️
+
+                    </div>
+
+
+                    <p>
+
+                        Gracias por cada sonrisa,
+                        cada conversación, cada detalle
+                        y por simplemente ser tú.
+
+                    </p>
+
+
+                    <p>
+
+                        No prometo que todos los días
+                        serán perfectos, pero sí quiero
+                        seguir compartiendo contigo todos
+                        esos momentos que hacen especial
+                        nuestra historia.
+
+                    </p>
+
+
+                    <p>
+
+                        Si alguna vez dudas de lo
+                        importante que eres para mí,
+                        recuerda esta pequeña sorpresa
+                        que hice especialmente para ti.
+
+                    </p>
+
+
+                    <div class="frase">
+
+                        Te quiero muchísimo, Yosee. ❤️
+
+                    </div>
+
+
+                    <p>
+
+                        Espero que podamos seguir creando
+                        recuerdos, riéndonos juntos y
+                        viviendo muchas historias que
+                        algún día podamos recordar
+                        con una sonrisa.
+
+                    </p>
+
+
+                    <!-- FIRMA -->
+
+                    <div class="firma">
+
+                        Con todo mi amor ❤️
+
+                        <br>
+
+                        Para ti, siempre.
+
+                    </div>
+
+
+                    <!-- CORAZÓN -->
+
+                    <div class="corazon-final">
+
+                        ❤️
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BOTÓN -->
+
+                <button
+                    class="cerrar"
+                    id="cerrar"
+                >
+
+                    Cerrar carta 💌
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 BASE DEL SOBRE
+            ================================================== -->
+
+            <div class="base"></div>
+
+
+            <!-- SOLAPA -->
+
+            <div class="solapa"></div>
+
+
+            <!-- CORAZÓN -->
+
+            <div class="corazon-centro">
+
+                ❤️
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             INSTRUCCIÓN
+        ================================================== -->
+
+        <div class="instruccion">
+
+            💌 Haz clic en el sobre para abrir
+            tu sorpresa 💌
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FLASH -->
+
+    <div
+        class="flash"
+        id="flash">
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+
+        /* =================================================
+           ELEMENTOS
+        ================================================= */
+
+        const sobre =
+            document.getElementById(
+                "sobre"
+            );
+
+
+        const cerrar =
+            document.getElementById(
+                "cerrar"
+            );
+
+
+        const flash =
+            document.getElementById(
+                "flash"
+            );
+
+
+        /* =================================================
+           ABRIR SOBRE
+        ================================================= */
+
+        sobre.addEventListener(
+            "click",
+            function(event) {
+
+
+                /* Evitar abrir al presionar
+                   el botón cerrar */
+
+                if (
+                    event.target === cerrar
+                ) {
+
+                    return;
+
+                }
+
+
+                /* Evitar volver a abrir */
+
+                if (
+                    sobre.classList.contains(
+                        "abierto"
+                    )
+                ) {
+
+                    return;
+
+                }
+
+
+                /* Abrir */
+
+                sobre.classList.add(
+                    "abierto"
+                );
+
+
+                /* Flash */
+
+                flash.classList.add(
+                    "activar"
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        flash.classList.remove(
+                            "activar"
+                        );
+
+                    },
+                    1000
+                );
+
+
+                /* Explosión */
+
+                crearExplosion();
+
+            }
+        );
+
+
+        /* =================================================
+           CERRAR CARTA
+        ================================================= */
+
+        cerrar.addEventListener(
+            "click",
+            function(event) {
+
+                event.stopPropagation();
+
+                sobre.classList.remove(
+                    "abierto"
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           CREAR CORAZÓN
+        ================================================= */
+
+        function crearCorazon() {
+
+
+            const corazon =
+                document.createElement(
+                    "div"
+                );
+
+
+            corazon.className =
+                "corazon";
+
+
+            const tipos = [
+
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "💘",
+                "💝"
+
+            ];
+
+
+            corazon.innerHTML =
+                tipos[
+                    Math.floor(
+                        Math.random()
+                        * tipos.length
+                    )
+                ];
+
+
+            corazon.style.left =
+                Math.random() * 100
+                + "%";
+
+
+            corazon.style.fontSize =
+                (
+                    15 +
+                    Math.random() * 30
+                )
+                + "px";
+
+
+            corazon.style.animationDuration =
+                (
+                    5 +
+                    Math.random() * 6
+                )
+                + "s";
+
+
+            document.body.appendChild(
+                corazon
+            );
+
+
+            setTimeout(
+                function() {
+
+                    corazon.remove();
+
+                },
+                12000
+            );
+
+        }
+
+
+        /* =================================================
+           CORAZONES AUTOMÁTICOS
+        ================================================= */
+
+        setInterval(
+            crearCorazon,
+            700
+        );
+
+
+        /* =================================================
+           EXPLOSIÓN DE CORAZONES
+        ================================================= */
+
+        function crearExplosion() {
+
+
+            for (
+                let i = 0;
+                i < 35;
+                i++
+            ) {
+
+
+                const corazon =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                corazon.className =
+                    "corazon";
+
+
+                const tipos = [
+
+                    "❤️",
+                    "💕",
+                    "💗",
+                    "💖",
+                    "💘"
+
+                ];
+
+
+                corazon.innerHTML =
+                    tipos[
+                        Math.floor(
+                            Math.random()
+                            * tipos.length
+                        )
+                    ];
+
+
+                corazon.style.left =
+                    "50%";
+
+
+                corazon.style.bottom =
+                    "45%";
+
+
+                corazon.style.fontSize =
+                    (
+                        15 +
+                        Math.random() * 25
+                    )
+                    + "px";
+
+
+                corazon.style.animationDuration =
+                    (
+                        2 +
+                        Math.random() * 3
+                    )
+                    + "s";
+
+
+                document.body.appendChild(
+                    corazon
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        corazon.remove();
+
+                    },
+                    6000
+                );
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
